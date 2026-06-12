@@ -1,0 +1,26 @@
+name: Setup App
+description: Checkout + Setup Node + npm ci
+
+inputs:
+  node-version:
+    description: Node.js version
+    required: true
+    default: '20'
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout kodu
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: 'npm'
+        cache-dependency-path: backend/package-lock.json
+
+    - name: Instalacja zależności
+      shell: bash
+      working-directory: backend
+      run: npm ci
